@@ -1,8 +1,7 @@
 package com.pogreb.vk_courses.data.mappers
 
+import com.pogreb.vk_courses.data.bd.AppDetailsEntity
 import com.pogreb.vk_courses.data.dto.AppDetailsDto
-import com.pogreb.vk_courses.data.dto.AppDto
-import com.pogreb.vk_courses.domain.entity.App
 import com.pogreb.vk_courses.domain.entity.AppDetails
 
 class AppDetailsMapper {
@@ -18,4 +17,34 @@ class AppDetailsMapper {
             screenshotUrlList = dto.screenshots,
             description = dto.description
         )
+}
+
+fun AppDetailsEntity.toDomain(): AppDetails {
+    return AppDetails(
+        id = id,
+        name = name,
+        developer = developer,
+        category = category,
+        ageRating = ageRating,
+        size = size,
+        iconUrl = iconUrl,
+        screenshotUrlList = screenshotUrlList,
+        description = description,
+        isInWishlist = isInWishlist
+    )
+}
+
+fun AppDetails.toEntity(): AppDetailsEntity {
+    return AppDetailsEntity(
+        id = id,
+        name = name,
+        developer = developer,
+        category = category,
+        ageRating = ageRating,
+        size = size,
+        iconUrl = iconUrl,
+        screenshotUrlList = screenshotUrlList,
+        description = description,
+        isInWishlist = isInWishlist
+    )
 }

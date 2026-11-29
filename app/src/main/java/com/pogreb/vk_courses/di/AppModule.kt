@@ -3,6 +3,7 @@ package com.pogreb.vk_courses.di
 import android.app.Application
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import com.pogreb.vk_courses.data.AppApi
+import com.pogreb.vk_courses.data.bd.AppDetailsDao
 import com.pogreb.vk_courses.data.mappers.AppDetailsMapper
 import com.pogreb.vk_courses.data.mappers.AppMapper
 import com.pogreb.vk_courses.data.repository.AppRepositoryImpl
@@ -11,6 +12,8 @@ import com.pogreb.vk_courses.domain.usecase.GetAppDetailsUseCase
 import com.pogreb.vk_courses.domain.usecase.GetAppsListUseCase
 import com.pogreb.vk_courses.domain.usecase.LoadRatingsInParallelUseCase
 import com.pogreb.vk_courses.domain.usecase.LoadRatingsSequentiallyUseCase
+import com.pogreb.vk_courses.domain.usecase.ObserveAppDetailsUseCase
+import com.pogreb.vk_courses.domain.usecase.ToggleWishlistUseCase
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -67,6 +70,16 @@ object AppModule {
 
     @Provides
     @Singleton
+    fun provideObserveAppDetailsUseCase(repository: AppRepository): ObserveAppDetailsUseCase =
+        ObserveAppDetailsUseCase(repository)
+
+    @Provides
+    @Singleton
+    fun provideToggleWishlistUseCase(repository: AppRepository): ToggleWishlistUseCase =
+        ToggleWishlistUseCase(repository)
+
+    @Provides
+    @Singleton
     fun provideAppDetailsMapper(): AppDetailsMapper {
         return AppDetailsMapper()
     }
@@ -83,7 +96,13 @@ object AppModule {
         api: AppApi,
         appMapper: AppMapper,
         appDetailsMapper: AppDetailsMapper,
+        appDetailsDao: AppDetailsDao
     ): AppRepository {
-        return AppRepositoryImpl(api, appMapper, appDetailsMapper)
+        return AppRepositoryImpl(
+            api,
+            appMapper,
+            appDetailsMapper,
+            appDetailsDao
+        )
     }
 }

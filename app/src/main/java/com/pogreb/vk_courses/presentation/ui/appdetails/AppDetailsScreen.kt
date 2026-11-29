@@ -49,6 +49,7 @@ fun AppDetailsScreen(
                     },
                     onInstallClick = { viewModel.onInstallClick() },
                     onShareClick = { viewModel.onShareClicked() },
+                    onWishlistClick = { viewModel.toggleWishlist() },
                     modifier = Modifier
                         .fillMaxSize()
                         .safeDrawingPadding()
